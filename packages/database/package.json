@@ -1,0 +1,22 @@
+{
+  "name": "@ap/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "migrate:dev": "prisma migrate dev",
+    "seed": "tsx src/seed.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@ap/config": "workspace:*",
+    "@ap/shared": "workspace:*",
+    "@ap/tool-registry": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "prisma": "6.19.3"
+  }
+}

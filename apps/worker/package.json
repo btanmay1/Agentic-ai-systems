@@ -1,0 +1,26 @@
+{
+  "name": "@ap/worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@ap/config": "workspace:*",
+    "@ap/core": "workspace:*",
+    "@ap/database": "workspace:*",
+    "@ap/observability": "workspace:*",
+    "@ap/shared": "workspace:*",
+    "@ap/tool-registry": "workspace:*",
+    "@ap/providers": "workspace:*",
+    "bullmq": "^6.9.4",
+    "fastify": "^5.12.10",
+    "ioredis": "^5.4.0",
+    "zod": "^4.6.7",
+    "undici": "^7.0.0"
+  }
+}

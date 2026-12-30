@@ -1,0 +1,9 @@
+{
+  "name": "@ap/providers",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." },
+  "dependencies": { "@ap/config": "workspace:*", "@ap/shared": "workspace:*", "zod": "^4.6.7", "@anthropic-ai/sdk": "latest", "openai": "latest", "undici": "^7.0.0" }
+}

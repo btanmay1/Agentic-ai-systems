@@ -1,0 +1,9 @@
+{
+  "name": "@ap/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." },
+  "dependencies": { "@ap/config": "workspace:*", "@ap/core": "workspace:*", "@ap/database": "workspace:*", "@ap/observability": "workspace:*", "@ap/shared": "workspace:*", "@ap/tool-registry": "workspace:*", "@ap/providers": "workspace:*", "@fastify/cookie": "^11.0.0", "@fastify/helmet": "^13.0.0", "@fastify/rate-limit": "^10.2.0", "@fastify/swagger": "^9.10.0", "@fastify/swagger-ui": "^5.2.0", "@fastify/websocket": "^11.3.8", "bullmq": "^6.9.4", "fastify": "^5.12.10", "fastify-type-provider-zod": "^7.0.0", "ioredis": "^5.4.0", "zod": "^4.6.7", "ws": "^8.18.0" }
+}

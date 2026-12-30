@@ -1,0 +1,17 @@
+{
+  "name": "@ap/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." },
+  "dependencies": {
+    "@ap/config": "workspace:*",
+    "@ap/database": "workspace:*",
+    "@ap/observability": "workspace:*",
+    "@ap/providers": "workspace:*",
+    "@ap/shared": "workspace:*",
+    "bullmq": "^6.9.4",
+    "ioredis": "^5.4.0"
+  }
+}
