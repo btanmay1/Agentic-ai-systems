@@ -8,19 +8,7 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U([You]) --> W[REST API]
-    W --> Q[(Redis queue)]
-    Q --> E[Executor]
-    E --> A[Agent in its own<br/>Docker container]
-    A --> G{"Tool gateway"}
-    G -->|allowed| T[Your tools<br/>and services]
-    G -->|risky| H([Human approval])
-    H -->|approved| T
-    A --> P[(PostgreSQL<br/>memory, costs)]
-    P --> W
-```
+<p align="center"><img src="docs/diagrams/how-it-works.png" alt="How it works: You, REST API, Redis queue, Executor, Agent in its own Docker container, Tool gateway, Your tools and services, Human approval, PostgreSQL memory, costs" width="784"></p>
 
 ## What the backend covers
 

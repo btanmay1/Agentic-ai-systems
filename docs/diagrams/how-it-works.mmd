@@ -1,0 +1,11 @@
+flowchart LR
+    U([You]) --> W[REST API]
+    W --> Q[(Redis queue)]
+    Q --> E[Executor]
+    E --> A[Agent in its own<br/>Docker container]
+    A --> G{"Tool gateway"}
+    G -->|allowed| T[Your tools<br/>and services]
+    G -->|risky| H([Human approval])
+    H -->|approved| T
+    A --> P[(PostgreSQL<br/>memory, costs)]
+    P --> W
