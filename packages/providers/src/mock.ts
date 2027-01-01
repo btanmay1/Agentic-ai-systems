@@ -21,7 +21,8 @@ export class MockProvider implements ModelProvider {
     // The task is the last user message: earlier ones are conversation history.
     const at = req.messages.findLastIndex((m) => m.role === 'user');
     const user = req.messages[at];
-    const task = user?.role === 'user' ? user.text : '';
+    // Memories are added below the task and must not be taken for script lines.
+    const task = user?.role === 'user' ? user.text.split('\n\n<memory note=')[0]! : '';
     const turns = req.messages.slice(at + 1);
     const done = turns.filter((m) => m.role === 'assistant').length;
     const lines = task.split('\n').map((l) => l.trim());

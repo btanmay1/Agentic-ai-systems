@@ -1,4 +1,4 @@
-import { budgetProblem, isUniqueViolation, Prisma, prisma, type AgentExecution, type Db, type LogLevel } from '@ap/database';
+import { budgetProblem, isUniqueViolation, openCredential, Prisma, prisma, type AgentExecution, type Db, type LogLevel } from '@ap/database';
 import { metrics } from '@ap/observability';
 import { ACTIVE_DEPLOYMENT, FINISHED, INCOMING_DEPLOYMENT, redact, redactText } from '@ap/shared';
 import { enqueueExecution, publish } from './bus.ts';
@@ -45,6 +45,9 @@ export async function createExecution(n: NewExecution): Promise<{ execution: Age
   const problem = await budgetProblem(prisma, n.organizationId, n.agentId);
   if (problem) throw new ExecutionRefused('budget_exceeded', problem);
 
+  // A task can contain one of the agent's own secrets. The timeline must not.
+  const stored = await prisma.agentSecret.findMany({ where: { agentId: n.agentId }, include: { credential: true } });
+  const secrets = stored.map((s) => openCredential(s.credential)!);
   let execution: AgentExecution;
   try {
     execution = await prisma.agentExecution.create({
@@ -52,7 +55,7 @@ export async function createExecution(n: NewExecution): Promise<{ execution: Age
         organizationId: n.organizationId, agentId: n.agentId, versionId: deployment.versionId, deploymentId: deployment.id, input: n.input, source: n.source,
         idempotencyKey: n.idempotencyKey ?? null, conversationId: n.conversationId ?? null, triggerId: n.triggerId ?? null,
         workflowRunId: n.workflowRunId ?? null, workflowNodeId: n.workflowNodeId ?? null,
-        events: { create: { type: 'task.received', title: 'Task received', data: { source: n.source, input: redactText(n.input.slice(0, 2_000)) } } },
+        events: { create: { type: 'task.received', title: 'Task received', data: { source: n.source, input: redactText(n.input, secrets).slice(0, 2_000) } } },
       },
     });
   } catch (err) {
